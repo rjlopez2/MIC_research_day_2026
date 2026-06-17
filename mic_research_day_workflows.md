@@ -190,13 +190,12 @@ Source data can be found [here](https://zenodo.org/records/17736039.)
 	
 
 
-
-
-# Restauration
-
 ## Workflow 6
 
-### Santa + CAREamics
+### ~~Santa + CAREamics~~
+
+!!! Note
+	Replace this by another using scientific images,since this don't yield to interesting results to show.
 
 
 1. Launch napari-caramics
@@ -231,6 +230,9 @@ Source data can be found [here](https://zenodo.org/records/17736039.)
 	- Batch size: 16
 
 8. Visualise and compare the results in 2d and 3d
+
+
+### Vesicles + CAREamics
 
 
 
