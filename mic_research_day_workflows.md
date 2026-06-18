@@ -82,7 +82,7 @@ Steps
 7. visualize the mask + image in napari:
 	- open napari
 	- load cat and mask image
-	- conver image to mask
+	- convert image to mask
 	
 	
 ### Variant2: Fiji/SAM + cat picture
@@ -195,7 +195,7 @@ Source data can be found [here](https://zenodo.org/records/17736039.)
 ### ~~Santa + CAREamics~~
 
 !!! Note
-	Replace this by another using scientific images,since this don't yield to interesting results to show.
+	Replace this workflow by another (see next) using scientific images, since this don't yield to interesting results to show.
 
 
 1. Launch napari-caramics
@@ -232,7 +232,77 @@ Source data can be found [here](https://zenodo.org/records/17736039.)
 8. Visualise and compare the results in 2d and 3d
 
 
-### Vesicles + CAREamics
+### Giardia? + CAREamics
+
+1. open image with sample to show the target image we want to denoise in Napari. NOTE: Use defaul napari-builtin open tool, no the ndvio plugin:
+
+	- Dextran-476_p1-Crop_small_75f.tif: /storage/homefs/rl18y689/Desktop/MIC_research_day_2026/images/restauration/dextran/Dextran-476_p1-Crop_small_75f.tif
+
+2. close the image when finished for the seek of memory saving.
+
+3. open the train and val images:
+
+	- Dextran-476_p1-Crop_train.tif: /storage/homefs/rl18y689/Desktop/MIC_research_day_2026/images/restauration/dextran/Dextran-476_p1-Crop_train.tif
+	- Dextran-476_p1-Crop_val.tif: /storage/homefs/rl18y689/Desktop/MIC_research_day_2026/images/restauration/dextran/Dextran-476_p1-Crop_val.tif
+
+4. We will train one channel at a time. For this presentation only demonstrate channle=0. 
+
+!!! Warning 
+	
+	Training the multidimentional image in the format of CZTYX is possible for the training step. However, prediciton for some reasosn fails and produce an error. USE only 1 channel at a time isntead. 
+	
+
+5. Launch the plugin using Plugins > CAREamics > Noise2Void (N2V)
+
+6. select the images for train and val accordingly in the "**From layers**" tab.
+
+7. Adjust the training parameters accordingly:
+
+	1. Enable 3D = yes
+	2. Axes = CZTYX for multiple channels, ZTYX for single channel. For this exercise use single channel configuration.
+	3. click on the configuration "wheel" icon and adjust:
+		- n2v tab:
+			- number of channels = 2
+			- use N2V2 model = yes
+	4. Epochs = 30
+	5. Batch size = 32
+	6. Patch size = 32
+	7. Patch Z = 16
+
+8. click train to train the model
+
+9. save the model (optional). It seems that saving, closing and reopening the model does not work?
+
+10. use the trained model to predict
+
+	- open the image `SD_m.ome.tif` using the ndevio plugin. IMPORTANT: Opening the tiff format image and de defult napari-builtin pluging toopen the dataset it fails to read properly the axis metadata and the model get confused when predicting.
+	
+	- adjust the data configuration as described in step 7. Skipping this step will fail in load the model properly.
+	
+	- in the **Prediction** tab, select:
+		- load model from disk: load the model saved `N2V2_3D_careamics_n2v_CH0.ckpt` for CH0.
+		- optional: from trained model: ok (Only if you have a trained model loaded in memory)
+		- from layer: pick the mCherry channel (CH0)
+		- Tile prediction: ok
+		- XY tile size: 128 (or reduce to 64 if it complais bc there is not enough memory)
+		- Z tile size: 16
+		- Batch tile size: 64
+	- waif few minutes since this take at least 5 min.
+
+11. rename the predicted image to: `Prediction_CH0`
+
+10. repeat step 10 for channel 1 (optional)
+
+11. visualize the results:
+	- change the LUT of the image `Prediction_CH0` to magenta.
+	- open the pluging `Layer metadata`and edit the followings field:
+		- in the Axes metadata tab:
+			- labels: for 0, 1, 2, 3 change to T, Z, Y, X rescetively
+			- scale: T=1, Z=0.3, Y=0.065, X=0.065
+
+12. toggle to 3D and align, explore, check the quality of the results.
+
+
 
 
 
@@ -270,7 +340,7 @@ NOTE: USE > 2x Instance
 	
 ## Workflow 8
 
-### Santa + Huygens
+### ~~Santa + Huygens~~
 
 NOTE: USE > 2x Instance
 
