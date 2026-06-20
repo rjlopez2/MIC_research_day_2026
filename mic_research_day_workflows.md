@@ -386,5 +386,31 @@ NOTE: USE > 2x Instance
 
 ### Huygens: "Lung organoids"
 
+Protocol taken from the demo "Advanced 3d Visulaization of Lung Organoid" from Huygens Pro Software. Available at `$HOME/SVI/Protocols/demo.html`on the VIBE desktop.
+
+Goal: 
+
+- Create beautiful 3D representation of a Lung Organoid image sample.
+
+#### Part 1 Visualization
+
+Steps:
+- On the right pannel, go to the first tab **"Demos"** and click on open demo image for the "Advanced 3d Visulaization of Lung Organoid" protocol.
+- Open the surface rendering:
+	- on the top tab, go to Visualization > Visualization 3D > 3D surface.
+
+- Let’s start with visualizing the Nucleus channel. 
+	- In the primary segmentation, choose **channel 0**. 
+	- Use as segmentation mode **watershed**. 
+	- For Visualization, choose color mode: **high contrast**. 
+	- For colors, choose colors between red (0) and orange (50).
+
+- Now let’s tune the Overlay to our liking. 
+	- In the Overlay tab click on **show the rulers**, and decrease box opacity a bit.
+
+- In the second segmentation group, add **channel 2**. This channel labels the cell membranes. The default color blue is fine
+
+- Now let’s add a Maximum-Intensity Projection (MIP). This is a different type of rendering that does not use segmentation.
+	- Under the **MIP tab**, select **channel 1** containing the endothelial cells. The default green color is fine.
 
 
