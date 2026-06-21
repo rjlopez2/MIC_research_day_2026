@@ -414,3 +414,23 @@ Steps:
 	- Under the **MIP tab**, select **channel 1** containing the endothelial cells. The default green color is fine.
 
 
+#### Part 2 Slicer and simple movie
+
+
+- Select the slicer tab:
+	- click **show**
+	- Then z+ and move the slice position all the way to the top. This will be our first scene for our movie.
+	- Set the transparency to 0.2 for a better view.
+
+- Select the **Movie** tab:
+	- click set view: First Scene.
+
+- Disable the MIP visualization,as is not hidden by the slider.
+
+- In the Slicer tab, move the slicer down. 
+
+- In the Movie tab, choose Set view: Last scene.
+
+- Clik on the movie Icon (button right) to render your video.
+
+
